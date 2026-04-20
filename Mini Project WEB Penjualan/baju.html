@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DaisyDream - Fashion Online Store</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #fff;
+      color: #333;
+    }
+    
+    /* Header & Navigation */
+    header {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .top-banner {
+      background: linear-gradient(135deg, #f48fb1 0%, #d1477c 100%);
+      color: white;
+      text-align: center;
+      padding: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    
+    .header-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #d1477c;
+      cursor: pointer;
+    }
+    
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    nav a {
+      color: #333;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+    
+    nav a:hover {
+      color: #d1477c;
+    }
+    
+    .header-icons {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    
+    .icon-btn {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #333;
+      position: relative;
+      transition: color 0.3s;
+    }
+    
+    .icon-btn:hover {
+      color: #d1477c;
+    }
+    
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #d1477c;
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    
+    /* TOMBOL KEMBALI - STYLE BARU */
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #f8bbd0;
+      color: #d1477c;
+      border: 2px solid #d1477c;
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 2rem;
+    }
+    
+    .back-button:hover {
+      background: #d1477c;
+      color: white;
+      transform: translateX(-5px);
+    }
+    
+    .back-button::before {
+      content: "←";
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+    
+    /* Pages */
+    .page {
+      display: none;
+      min-height: calc(100vh - 200px);
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    /* Home Page */
+    .hero-banner {
+      background: linear-gradient(135deg, #ffe6f2 0%, #f8bbd0 100%);
+      padding: 4rem 2rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .hero-banner h1 {
+      font-size: 3rem;
+      color: #d1477c;
+      margin-bottom: 1rem;
+    }
+    
+    .hero-banner p {
+      font-size: 1.3rem;
+      color: #8e3b5b;
+      margin-bottom: 2rem;
+    }
+    
+    .hero-banner .cta-btn {
+      background: #d1477c;
+      color: white;
+      border: none;
+      padding: 1rem 3rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .hero-banner .cta-btn:hover {
+      background: #b0325e;
+    }
+    
+    .section-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+    
+    .section-title {
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-weight: 700;
+    }
+    
+    /* Discount & Voucher */
+    .discount-banner {
+      background: linear-gradient(45deg, #ff6b9d 0%, #d1477c 100%);
+      color: white;
+      padding: 3rem 2rem;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 20px rgba(209, 71, 124, 0.3);
+    }
+    
+    .discount-banner h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .discount-banner p {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .voucher-code {
+      background: white;
+      color: #d1477c;
+      padding: 1rem 2rem;
+      display: inline-block;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+    }
+    
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    
+    .product-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    
+    .product-info {
+      padding: 1rem;
+    }
+    
+    .product-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+    
+    .product-price {
+      color: #d1477c;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    
+    .product-price.old-price {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 0.9rem;
+      margin-left: 0.5rem;
+    }
+    
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #ff4757;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+    
+    .new-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #25d366;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+    
+    /* Products Page */
+    .category-filter {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .category-btn {
+      padding: 0.8rem 1.5rem;
+      border: 2px solid #d1477c;
+      background: white;
+      color: #d1477c;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .category-btn:hover,
+    .category-btn.active {
+      background: #d1477c;
+      color: white;
+    }
+    
+    /* Search Bar */
+    .search-section {
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+    
+    .search-bar {
+      position: relative;
+    }
+    
+    .search-bar input {
+      width: 100%;
+      padding: 1rem 3rem 1rem 1.5rem;
+      border: 2px solid #ddd;
+      border-radius: 50px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    
+    .search-bar input:focus {
+      border-color: #d1477c;
+    }
+    
+    .search-bar button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #d1477c;
+      border: none;
+      color: white;
+      padding: 0.6rem 1.5rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    
+    /* Product Detail Page */
+    .product-detail-container {
+      max-width: 1400px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+    }
+    
+    .breadcrumb {
+      margin-bottom: 2rem;
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .breadcrumb a {
+      color: #d1477c;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    
+    .product-images {
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+    }
+    
+    .main-image {
+      width: 100%;
+      height: 600px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .thumbnail-images {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .thumbnail {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.3s;
+    }
+    
+    .thumbnail:hover,
+    .thumbnail.active {
+      border-color: #d1477c;
+    }
+    
+    .product-detail-info h1 {
+      font-size: 2rem;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+    
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .stars {
+      color: #ffc107;
+      font-size: 1.2rem;
+    }
+    
+    .rating-text {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .product-detail-price {
+      margin-bottom: 2rem;
+    }
+    
+    .current-price {
+      font-size: 2.5rem;
+      color: #d1477c;
+      font-weight: 700;
+    }
+    
+    .original-price {
+      font-size: 1.5rem;
+      color: #999;
+      text-decoration: line-through;
+      margin-left: 1rem;
+    }
+    
+    .discount-percent {
+      background: #ff4757;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-left: 1rem;
+    }
+    
+    .size-selector {
+      margin-bottom: 2rem;
+    }
+    
+    .size-selector h3 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    
+    .size-options {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .size-btn {
+      padding: 0.8rem 1.5rem;
+      border: 2px solid #ddd;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .size-btn:hover,
+    .size-btn.selected {
+      border-color: #d1477c;
+      background: #d1477c;
+      color: white;
+    }
+    
+    .size-guide-link {
+      color: #d1477c;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-left: 1rem;
+      cursor: pointer;
+    }
+    
+    .size-guide-link:hover {
+      text-decoration: underline;
+    }
+    
+    .quantity-selector {
+      margin-bottom: 2rem;
+    }
+    
+    .quantity-selector h3 {
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .quantity-btn {
+      width: 40px;
+      height: 40px;
+      border: 2px solid #ddd;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+    
+    .quantity-btn:hover {
+      border-color: #d1477c;
+      color: #d1477c;
+    }
+    
+    .quantity-value {
+      font-size: 1.2rem;
+      font-weight: 600;
+      min-width: 40px;
+      text-align: center;
+    }
+    
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .add-to-cart-btn-detail {
+      flex: 2;
+      background: #d1477c;
+      color: white;
+      border: none;
+      padding: 1.2rem;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .add-to-cart-btn-detail:hover {
+      background: #b0325e;
+    }
+    
+    .buy-now-btn {
+      flex: 1;
+      background: white;
+      color: #d1477c;
+      border: 2px solid #d1477c;
+      padding: 1.2rem;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .buy-now-btn:hover {
+      background: #d1477c;
+      color: white;
+    }
+    
+    .product-features {
+      background: #f9f9f9;
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+    
+    .product-features ul {
+      list-style: none;
+    }
+    
+    .product-features li {
+      padding: 0.5rem 0;
+      color: #666;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    
+    .product-features li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #25d366;
+      font-weight: bold;
+    }
+    
+    /* Tabs */
+    .product-tabs {
+      margin-top: 3rem;
+    }
+    
+    .tab-buttons {
+      display: flex;
+      gap: 2rem;
+      border-bottom: 2px solid #eee;
+      margin-bottom: 2rem;
+    }
+    
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 1rem 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #666;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.3s;
+    }
+    
+    .tab-btn:hover,
+    .tab-btn.active {
+      color: #d1477c;
+      border-bottom-color: #d1477c;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .description-content {
+      line-height: 1.8;
+      color: #666;
+    }
+    
+    .description-content h3 {
+      color: #333;
+      margin: 1.5rem 0 1rem;
+    }
+    
+    .description-content ul {
+      margin-left: 2rem;
+      margin-bottom: 1rem;
+    }
+    
+    /* Size Chart */
+    .size-chart-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    
+    .size-chart-table th,
+    .size-chart-table td {
+      border: 1px solid #ddd;
+      padding: 1rem;
+      text-align: center;
+    }
+    
+    .size-chart-table th {
+      background: #f8bbd0;
+      color: #8e3b5b;
+      font-weight: 600;
+    }
+    
+    .size-chart-table tr:hover {
+      background: #fff0f6;
+    }
+    
+    /* Reviews */
+    .reviews-summary {
+      background: #f9f9f9;
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+    
+    .rating-overview {
+      text-align: center;
+    }
+    
+    .rating-number {
+      font-size: 3rem;
+      font-weight: bold;
+      color: #d1477c;
+    }
+    
+    .rating-stars-large {
+      color: #ffc107;
+      font-size: 1.5rem;
+      margin: 0.5rem 0;
+    }
+    
+    .rating-count {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    
+    .rating-breakdown {
+      flex: 1;
+    }
+    
+    .rating-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .rating-label {
+      min-width: 60px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .rating-bar-bg {
+      flex: 1;
+      height: 8px;
+      background: #eee;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    .rating-bar-fill {
+      height: 100%;
+      background: #ffc107;
+      transition: width 0.3s;
+    }
+    
+    .rating-percent {
+      min-width: 40px;
+      text-align: right;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    .review-item {
+      border-bottom: 1px solid #eee;
+      padding: 2rem 0;
+    }
+    
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .reviewer-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #f8bbd0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #8e3b5b;
+      font-size: 1.2rem;
+    }
+    
+    .reviewer-name {
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .review-date {
+      color: #999;
+      font-size: 0.9rem;
+    }
+    
+    .review-rating {
+      color: #ffc107;
+      font-size: 1rem;
+    }
+    
+    .review-text {
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    
+    .review-images {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .review-image {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    
+    .review-image:hover {
+      transform: scale(1.05);
+    }
+    
+    .verified-purchase {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #25d366;
+      padding: 0.3rem 0.8rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+    
+    /* Contact Page */
+    .contact-container {
+      max-width: 800px;
+      margin: 4rem auto;
+      padding: 3rem;
+      background: #f8bbd0;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    
+    .contact-container h2 {
+      font-size: 2.5rem;
+      color: #d1477c;
+      margin-bottom: 1.5rem;
+    }
+    
+    .contact-container p {
+      font-size: 1.2rem;
+      color: #8e3b5b;
+      margin-bottom: 2rem;
+    }
+    
+    .contact-btn {
+      background: #25d366;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 3rem;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.5);
+      transition: background 0.3s;
+    }
+    
+    .contact-btn:hover {
+      background: #1ca851;
+    }
+    
+    /* About Page */
+    .about-container {
+      max-width: 900px;
+      margin: 4rem auto;
+      padding: 3rem;
+      background: #fff0f6;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    
+    .about-container h2 {
+      font-size: 2.5rem;
+      color: #d1477c;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    
+    .about-container p {
+      font-size: 1.1rem;
+      color: #8e3b5b;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 2rem;
+    }
+    
+    .modal.active {
+      display: flex;
+    }
+    
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    
+    .modal-content.large {
+      max-width: 800px;
+    }
+    
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #d1477c;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 20px;
+      z-index: 10;
+    }
+    
+    /* Cart */
+    .cart-items {
+      list-style: none;
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 1.5rem;
+    }
+    
+    .cart-items li {
+      padding: 1rem;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .cart-total {
+      font-size: 1.5rem;
+      color: #d1477c;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    .checkout-btn {
+      width: 100%;
+      background: #d1477c;
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .checkout-btn:hover {
+      background: #b0325e;
+    }
+    
+    /* Login Modal */
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .login-form input {
+      padding: 1rem;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+    
+    .login-form input:focus {
+      border-color: #d1477c;
+    }
+    
+    .login-form button {
+      background: #d1477c;
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    
+    footer {
+      background: #333;
+      color: white;
+      padding: 3rem 2rem;
+      margin-top: 4rem;
+    }
+    
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    
+    .footer-section h3 {
+      margin-bottom: 1rem;
+      color: #f48fb1;
+    }
+    
+    .footer-section ul {
+      list-style: none;
+    }
+    
+    .footer-section ul li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .footer-section a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-section a:hover {
+      color: #f48fb1;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid #555;
+      color: #999;
+    }
+    
+    @media (max-width: 768px) {
+      .header-main {
+        padding: 1rem;
+        flex-wrap: wrap;
+      }
+      
+      nav {
+        width: 100%;
+        justify-content: space-around;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      
+      .hero-banner h1 {
+        font-size: 2rem;
+      }
+      
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+      }
+      
+      .section-container {
+        padding: 0 1rem 2rem;
+      }
+      
+      .product-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      .main-image {
+        height: 400px;
+      }
+      
+      .product-images {
+        position: static;
+      }
+      
+      .action-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-banner">
+      ✨ DISKON BESAR-BESARAN! Gunakan kode: DAISY50 untuk diskon 50% ✨
+    </div>
+    <div class="header-main">
+      <div class="logo" onclick="showPage('home')">DaisyDream</div>
+      <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('products')">Produk</a>
+        <a onclick="showPage('contact')">Kontak</a>
+        <a onclick="showPage('about')">About</a>
+      </nav>
+      <div class="header-icons">
+        <button class="icon-btn" onclick="openSearch()">🔍</button>
+        <button class="icon-btn" onclick="openLogin()">👤</button>
+        <button class="icon-btn" onclick="openFavorites()">❤️</button>
+        <button class="icon-btn" onclick="openCart()">
+          🛒
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="home" class="page active">
+    <div class="hero-banner">
+      <h1>Fashion Impianmu Ada Di Sini!</h1>
+      <p>Temukan koleksi terbaru dengan harga spesial</p>
+      <button class="cta-btn" onclick="showPage('products')">Belanja Sekarang</button>
+    </div>
+
+    <div class="section-container">
+      <div class="discount-banner">
+        <h2> DISKON HINGGA 50% </h2>
+        <p>Belanja sekarang dan dapatkan potongan harga fantastis!</p>
+        <div class="voucher-code">DAISY50</div>
+      </div>
+
+      <h2 class="section-title">🔥 Best Sellers</h2>
+      <div class="product-grid" id="bestSellers"></div>
+
+      <h2 class="section-title">✨ New Arrivals</h2>
+      <div class="product-grid" id="newArrivals"></div>
+    </div>
+  </div>
+
+  <div id="products" class="page">
+    <div class="section-container" style="margin-top: 3rem;">
+      <button class="back-button" onclick="showPage('home')">Kembali ke Home</button>
+      
+      <h2 class="section-title">Semua Produk</h2>
+      
+
+      <div class="search-section">
+        <div class="search-bar">
+          <input type="text" id="productSearch" placeholder="Cari produk..." oninput="filterProductsPage()">
+          <button>Cari</button>
+        </div>
+      </div>
+
+      <div class="category-filter">
+        <button class="category-btn active" onclick="filterByCategory('all')">Semua</button>
+        <button class="category-btn" onclick="filterByCategory('Baju Olahraga')">Baju Olahraga</button>
+        <button class="category-btn" onclick="filterByCategory('Sweater')">Sweater</button>
+        <button class="category-btn" onclick="filterByCategory('Cardigan')">Cardigan</button>
+        <button class="category-btn" onclick="filterByCategory('Jacket')">Jacket</button>
+        <button class="category-btn" onclick="filterByCategory('Kemeja & Blouse')">Kemeja & Blouse</button>
+        <button class="category-btn" onclick="filterByCategory('Dress')">Dress</button>
+        <button class="category-btn" onclick="filterByCategory('discount')">Produk Diskon</button>
+      </div>
+
+      <div class="product-grid" id="allProducts"></div>
+    </div>
+  </div>
+
+  <div id="productDetail" class="page">
+    <div class="product-detail-container">
+      <button class="back-button" onclick="goBackToProducts()">Kembali ke Produk</button>
+      
+      <div class="breadcrumb">
+        <a onclick="showPage('home')">Home</a> / 
+        <a onclick="showPage('products')">Produk</a> / 
+        <span id="breadcrumbProduct"></span>
+      </div>
+      
+      <div class="product-detail-grid">
+        <div class="product-images">
+          <img id="mainImage" class="main-image" src="" alt="Product">
+          <div class="thumbnail-images" id="thumbnailImages"></div>
+        </div>
+        
+        <div class="product-detail-info">
+          <h1 id="productTitle"></h1>
+          
+          <div class="product-rating">
+            <span class="stars" id="productStars"></span>
+            <span class="rating-text" id="ratingText"></span>
+          </div>
+          
+          <div class="product-detail-price">
+            <span class="current-price" id="currentPrice"></span>
+            <span class="original-price" id="originalPrice"></span>
+            <span class="discount-percent" id="discountPercent"></span>
+          </div>
+          
+          <div class="size-selector">
+            <h3>
+              Pilih Ukuran
+              <a class="size-guide-link" onclick="openSizeGuide()">📏 Panduan Ukuran</a>
+            </h3>
+            <div class="size-options" id="sizeOptions"></div>
+          </div>
+          
+          <div class="quantity-selector">
+            <h3>Jumlah</h3>
+            <div class="quantity-controls">
+              <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+              <span class="quantity-value" id="quantityValue">1</span>
+              <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+            </div>
+          </div>
+          
+          <div class="action-buttons">
+            <button class="add-to-cart-btn-detail" onclick="addToCartDetail()">
+              🛒 Masukkan Keranjang
+            </button>
+            <button class="buy-now-btn" onclick="buyNow()">
+              Beli Sekarang
+            </button>
+          </div>
+          
+          <div class="product-features">
+            <ul>
+              <li>Gratis ongkir untuk pembelian di atas Rp 200.000</li>
+              <li>100% Original & Berkualitas</li>
+              <li>Bisa retur dalam 7 hari</li>
+              <li>Pembayaran aman & terpercaya</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="product-tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" onclick="switchTab('description')">Deskripsi</button>
+          <button class="tab-btn" onclick="switchTab('sizeChart')">Size Chart</button>
+          <button class="tab-btn" onclick="switchTab('reviews')">Reviews (<span id="reviewCount">0</span>)</button>
+        </div>
+        
+        <div id="descriptionTab" class="tab-content active">
+          <div class="description-content" id="productDescription"></div>
+        </div>
+        
+        <div id="sizeChartTab" class="tab-content">
+          <h3>Panduan Ukuran</h3>
+          <table class="size-chart-table">
+            <thead>
+              <tr>
+                <th>Ukuran</th>
+                <th>Lingkar Dada (cm)</th>
+                <th>Panjang Badan (cm)</th>
+                <th>Lebar Bahu (cm)</th>
+                <th>Panjang Lengan (cm)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>S</strong></td>
+                <td>88-92</td>
+                <td>60-62</td>
+                <td>38-40</td>
+                <td>56-58</td>
+              </tr>
+              <tr>
+                <td><strong>M</strong></td>
+                <td>92-96</td>
+                <td>62-64</td>
+                <td>40-42</td>
+                <td>58-60</td>
+              </tr>
+              <tr>
+                <td><strong>L</strong></td>
+                <td>96-100</td>
+                <td>64-66</td>
+                <td>42-44</td>
+                <td>60-62</td>
+              </tr>
+              <tr>
+                <td><strong>XL</strong></td>
+                <td>100-104</td>
+                <td>66-68</td>
+                <td>44-46</td>
+                <td>62-64</td>
+              </tr>
+              <tr>
+                <td><strong>XXL</strong></td>
+                <td>104-108</td>
+                <td>68-70</td>
+                <td>46-48</td>
+                <td>64-66</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 1rem; color: #666; font-style: italic;">
+            💡 Tips: Ukuran dapat bervariasi 1-2 cm tergantung cara pengukuran. Jika ragu, pilih ukuran yang lebih besar.
+          </p>
+        </div>
+      
+        <div id="reviewsTab" class="tab-content">
+          <div class="reviews-summary">
+            <div class="rating-overview">
+              <div class="rating-number" id="averageRating">4.8</div>
+              <div class="rating-stars-large">★★★★★</div>
+              <div class="rating-count"><span id="totalReviews">127</span> ulasan</div>
+            </div>
+            
+            <div class="rating-breakdown">
+              <div class="rating-bar">
+                <span class="rating-label">5 ★</span>
+                <div class="rating-bar-bg">
+                  <div class="rating-bar-fill" style="width: 75%"></div>
+                </div>
+                <span class="rating-percent">75%</span>
+              </div>
+              <div class="rating-bar">
+                <span class="rating-label">4 ★</span>
+                <div class="rating-bar-bg">
+                  <div class="rating-bar-fill" style="width: 18%"></div>
+                </div>
+                <span class="rating-percent">18%</span>
+              </div>
+              <div class="rating-bar">
+                <span class="rating-label">3 ★</span>
+                <div class="rating-bar-bg">
+                  <div class="rating-bar-fill" style="width: 5%"></div>
+                </div>
+                <span class="rating-percent">5%</span>
+              </div>
+              <div class="rating-bar">
+                <span class="rating-label">2 ★</span>
+                <div class="rating-bar-bg">
+                  <div class="rating-bar-fill" style="width: 1%"></div>
+                </div>
+                <span class="rating-percent">1%</span>
+              </div>
+              <div class="rating-bar">
+                <span class="rating-label">1 ★</span>
+                <div class="rating-bar-bg">
+                  <div class="rating-bar-fill" style="width: 1%"></div>
+                </div>
+                <span class="rating-percent">1%</span>
+              </div>
+            </div>
+          </div>
+          
+          <div id="reviewsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="contact" class="page">
+    <div class="section-container" style="margin-top: 3rem;">
+      <button class="back-button" onclick="showPage('home')">Kembali ke Home</button>
+    </div>
+    
+    <div class="contact-container">
+      <h2>Hubungi Kami</h2>
+      <p>Ada pertanyaan? Ingin melakukan pemesanan? Hubungi kami via WhatsApp!</p>
+      <p style="font-size: 1rem; margin-bottom: 1rem;">Jam Operasional: Senin - Sabtu, 09:00 - 21:00 WIB</p>
+      <button class="contact-btn" onclick="openWhatsApp()">
+        💬 Chat via WhatsApp
+      </button>
+      <div style="margin-top: 2rem; font-size: 1rem; color: #8e3b5b;">
+        <p><strong>Email:</strong> support@daisydream.com</p>
+        <p><strong>Instagram:</strong> @daisydream.official</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="about" class="page">
+    <div class="section-container" style="margin-top: 3rem;">
+      <button class="back-button" onclick="showPage('home')">Kembali ke Home</button>
+    </div>
+    
+    <div class="about-container">
+      <h2>Tentang DaisyDream</h2>
+      <p><strong>Make your daily look easy & stylish.</strong></p>
+      <p>DaisyDream adalah toko fashion online yang menyediakan berbagai koleksi pakaian trendy dan berkualitas dengan harga terjangkau. Kami percaya bahwa setiap orang berhak tampil percaya diri dengan gaya mereka sendiri.</p>
+      <p>Sejak didirikan, kami berkomitmen untuk memberikan pengalaman berbelanja online yang mudah, aman, dan menyenangkan. Semua produk kami dipilih dengan cermat untuk memastikan kualitas terbaik untuk pelanggan kami.</p>
+      <p><strong>Visi Kami:</strong> Menjadi destinasi fashion online terpercaya yang menginspirasi setiap orang untuk mengekspresikan diri melalui gaya berpakaian.</p>
+      <p><strong>Misi Kami:</strong> Menyediakan produk fashion berkualitas tinggi dengan harga terjangkau dan pelayanan terbaik untuk semua pelanggan.</p>
+    </div>
+  </div>
+
+  <div id="cartModal" class="modal" onclick="closeCartModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeCartModal(event)">×</button>
+      <h3>Keranjang Belanja</h3>
+      <ul class="cart-items" id="cartItems"></ul>
+      <div class="cart-total">Total: Rp <span id="cartTotal">0</span></div>
+      <button class="checkout-btn" onclick="checkout()">Checkout via WhatsApp</button>
+    </div>
+  </div>
+
+  <div id="loginModal" class="modal" onclick="closeLoginModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeLoginModal(event)">×</button>
+      <h3>Masuk / Daftar</h3>
+      <form class="login-form" onsubmit="handleLogin(event)">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Masuk</button>
+      </form>
+      <p style="text-align: center; margin-top: 1rem; color: #8e3b5b;">Belum punya akun? <a href="#" style="color: #d1477c; font-weight: bold;">Daftar di sini</a></p>
+    </div>
+  </div>
+
+  <div id="searchModal" class="modal" onclick="closeSearchModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeSearchModal(event)">×</button>
+      <h3>Cari Produk</h3>
+      <div class="search-bar" style="margin-top: 1rem;">
+        <input type="text" id="modalSearch" placeholder="Cari produk..." style="width: 100%; padding: 1rem; border: 2px solid #ddd; border-radius: 10px;">
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="favoritesModal" class="modal" onclick="closeFavoritesModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeFavoritesModal(event)">×</button>
+      <h3>❤️ Favorit Saya</h3>
+      <p style="text-align: center; color: #8e3b5b; margin-top: 2rem;">Belum ada produk favorit. Mulai tambahkan produk favorit Anda!</p>
+    </div>
+  </div>
+
+  <div id="sizeGuideModal" class="modal" onclick="closeSizeGuideModal(event)">
+    <div class="modal-content large" onclick="event.stopPropagation()">
+      <button class="close-btn" onclick="closeSizeGuideModal(event)">×</button>
+      <h3>📏 Panduan Ukuran</h3>
+      <table class="size-chart-table" style="margin-top: 1rem;">
+        <thead><?php
+        ?>
+          <tr>
+            <th>Ukuran</th>
+            <th>Lingkar Dada (cm)</th>
+            <th>Panjang Badan (cm)</th>
+            <th>Lebar Bahu (cm)</th>
+            <th>Panjang Lengan (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>88-92</td>
+            <td>60-62</td>
+            <td>38-40</td>
+            <td>56-58</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>92-96</td>
+            <td>62-64</td>
+            <td>40-42</td>
+            <td>58-60</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>96-100</td>
+            <td>64-66</td>
+            <td>42-44</td>
+            <td>60-62</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>100-104</td>
+            <td>66-68</td>
+            <td>44-46</td>
+            <td>62-64</td>
+          </tr>
+          <tr>
+            <td><strong>XXL</strong></td>
+            <td>104-108</td>
+            <td>68-70</td>
+            <td>46-48</td>
+            <td>64-66</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top: 1.5rem; padding: 1rem; background: #fff0f6; border-radius: 10px;">
+        <h4 style="color: #d1477c; margin-bottom: 0.5rem;">Cara Mengukur:</h4>
+        <ul style="color: #8e3b5b; line-height: 1.8;">
+          <li><strong>Lingkar Dada:</strong> Ukur bagian terlebar dada Anda</li>
+          <li><strong>Panjang Badan:</strong> Ukur dari bahu tertinggi hingga ujung bawah baju</li>
+          <li><strong>Lebar Bahu:</strong> Ukur dari ujung bahu kiri ke ujung bahu kanan</li>
+          <li><strong>Panjang Lengan:</strong> Ukur dari bahu hingga pergelangan tangan</li>
+        </ul>
+        <p style="margin-top: 1rem; color: #666; font-style: italic;">
+          💡 Tips: Jika ukuran Anda berada di antara dua ukuran, kami sarankan untuk memilih ukuran yang lebih besar untuk kenyamanan maksimal.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>DaisyDream</h3>
+        <p>Fashion online store terpercaya dengan koleksi trendy dan berkualitas.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Bantuan</h3>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Cara Pemesanan</a></li>
+          <li><a href="#">Kebijakan Pengembalian</a></li>
+          <li><a href="#">Syarat & Ketentuan</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Ikuti Kami</h3>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Pembayaran</h3>
+        <p>Transfer Bank, E-Wallet, COD</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 DaisyDream. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Product Database with detailed info
+    const allProductsData = [
+      {
+        id: 1,
+        name: "Kemeja Salur Premium",
+        price: 120000,
+        category: "Kemeja & Blouse",
+        img: "asset/unduhan.jpeg",
+        images: ["asset/unduhan.jpeg", "asset/unduhan.jpeg", "asset/unduhan.jpeg"],
+        isBestSeller: true,
+        discount: 0,
+        rating: 4.8,
+        reviewCount: 127,
+        description: `
+          <h3>Deskripsi Produk</h3>
+          <p>Kemeja salur premium dengan desain modern dan elegan. Cocok untuk berbagai acara formal maupun casual.</p>
+          
+          <h3>Detail Produk</h3>
+          <ul>
+            <li>Bahan: Cotton Premium 100%</li>
+            <li>Motif: Salur vertikal</li>
+            <li>Warna: Tersedia dalam 3 pilihan warna</li>
+            <li>Kerah: Kerah kemeja standar</li>
+            <li>Kancing: Full button down</li>
+          </ul>
+          
+          <h3>Keunggulan</h3>
+          <ul>
+            <li>Bahan lembut dan adem di kulit</li>
+            <li>Tidak mudah kusut</li>
+            <li>Jahitan rapi dan kuat</li>
+            <li>Desain timeless yang tidak lekang oleh waktu</li>
+          </ul>
+          
+          <h3>Cara Perawatan</h3>
+          <ul>
+            <li>Cuci dengan tangan atau mesin dengan air dingin</li>
+            <li>Jangan gunakan pemutih</li>
+            <li>Setrika dengan suhu sedang</li>
+            <li>Simpan di tempat kering</li>
+          </ul>
+        `,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 2,
+        name: "Dress Polos Pink Elegant",
+        price: 180000,
+        category: "Dress",
+        img: "asset/Rose bonbon Élégant Collar Sans manches Tissu tissé Unicolore Top avec fines brides Embellished Pas de l'extensibilité.jpeg",
+        images: ["asset/Rose bonbon Élégant Collar Sans manches Tissu tissé Unicolore Top avec fines brides Embellished Pas de l'extensibilité.jpeg"],
+        isBestSeller: true,
+        discount: 20,
+        rating: 4.9,
+        reviewCount: 95,
+        description: `
+          <h3>Deskripsi Produk</h3>
+          <p>Dress polos pink dengan desain elegant yang sempurna untuk tampil feminin dan anggun. Cocok untuk acara formal, pesta, atau hangout.</p>
+          
+          <h3>Detail Produk</h3>
+          <ul>
+            <li>Bahan: Satin Premium</li>
+            <li>Warna: Pink Soft</li>
+            <li>Model: A-line dengan kerah elegant</li>
+            <li>Panjang: Midi (di atas lutut)</li>
+            <li>Tanpa lengan dengan tali bahu halus</li>
+          </ul>
+          
+          <h3>Keunggulan</h3>
+          <ul>
+            <li>Bahan satin yang jatuh sempurna</li>
+            <li>Desain feminine dan elegant</li>
+            <li>Warna pink soft yang tidak pasaran</li>
+            <li>Detail jahitan yang rapi</li>
+            <li>Nyaman dipakai seharian</li>
+          </ul>
+        `,
+        sizes: ['S', 'M', 'L', 'XL']
+      },
+      {
+        id: 3,
+        name: "Hoodie Zipper Casual Abu",
+        price: 180000,
+        category: "Sweater",
+        img: "asset/DAZY Men Fall Solid Sweatshirt, Casual Zipper Hoodie.jpeg",
+        images: ["asset/DAZY Men Fall Solid Sweatshirt, Casual Zipper Hoodie.jpeg"],
+        isNew: true,
+        discount: 0,
+        rating: 4.7,
+        reviewCount: 82,
+        description: `
+          <h3>Deskripsi Produk</h3>
+          <p>Hoodie zipper casual dengan warna abu-abu yang versatile. Perfect untuk gaya casual sehari-hari atau olahraga ringan.</p>
+          
+          <h3>Detail Produk</h3>
+          <ul>
+            <li>Bahan: Cotton Fleece Premium</li>
+            <li>Warna: Abu-abu</li>
+            <li>Model: Zipper full dengan hoodie</li>
+            <li>Kantong: 2 kantong samping</li>
+            <li>Unisex design</li>
+          </ul>
+          
+          <h3>Keunggulan</h3>
+          <ul>
+            <li>Bahan tebal dan hangat</li>
+            <li>Zipper berkualitas tinggi</li>
+            <li>Pas untuk segala cuaca</li>
+            <li>Desain simple dan timeless</li>
+            <li>Cocok untuk pria dan wanita</li>
+          </ul>
+        `,
+        sizes: ['M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 4,
+        name: "Blouse Salur Pink",
+        price: 130000,
+        category: "Kemeja & Blouse",
+        img: "asset/Shopping.jpeg",
+        images: ["asset/Shopping.jpeg"],
+        isBestSeller: true,
+        discount: 50,
+        rating: 4.6,
+        reviewCount: 156,
+        description: `
+          <h3>Deskripsi Produk</h3>
+          <p>Blouse salur pink dengan desain manis dan feminine. Cocok untuk ke kantor, kuliah, atau acara casual.</p>
+          
+          <h3>Detail Produk</h3>
+          <ul>
+            <li>Bahan: Katun Rayon</li>
+            <li>Motif: Salur pink white</li>
+            <li>Model: Loose fit dengan kerah</li>
+            <li>Lengan: Lengan panjang bisa digulung</li>
+          </ul>
+          
+          <h3>Keunggulan</h3>
+          <ul>
+            <li>Bahan adem dan nyaman</li>
+            <li>Motif salur yang cute</li>
+            <li>Bisa formal dan casual</li>
+            <li>Mudah dipadukan dengan berbagai outfit</li>
+          </ul>
+        `,
+        sizes: ['S', 'M', 'L', 'XL']
+      },
+      {
+        id: 5,
+        name: "Jersey Olahraga Pro",
+        price: 150000,
+        category: "Baju Olahraga",
+        img: "asset/unduhan.jpeg",
+        images: ["asset/unduhan.jpeg"],
+        isNew: true,
+        discount: 30,
+        rating: 4.5,
+        reviewCount: 64,
+        description: `
+          <h3>Deskripsi Produk</h3>
+          <p>Jersey olahraga profesional dengan teknologi dry-fit untuk kenyamanan maksimal saat berolahraga.</p>
+          
+          <h3>Detail Produk</h3>
+          <ul>
+            <li>Bahan: Polyester Dry-fit</li>
+            <li>Teknologi: Moisture wicking</li>
+            <li>Model: Athletic fit</li>
+            <li>Cocok untuk: Running, gym, sepak bola</li>
+          </ul>
+        `,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 6,
+        name: "Cardigan Rajut Cozy",
+        price: 200000,
+        category: "Cardigan",
+        img: "asset/Shopping.jpeg",
+        images: ["asset/Shopping.jpeg"],
+        isBestSeller: true,
+        discount: 0,
+        rating: 4.9,
+        reviewCount: 143,
+        description: `
+          <h3>Deskripsi Produk</h3>
+          <p>Cardigan rajut yang cozy dan hangat. Perfect untuk cuaca dingin atau ruangan ber-AC.</p>
+          
+          <h3>Detail Produk</h3>
+          <ul>
+            <li>Bahan: Wool blend rajut</li>
+            <li>Model: Open front cardigan</li>
+            <li>Panjang: Medium length</li>
+            <li>Detail: Rajutan cable knit</li>
+          </ul>
+        `,
+        sizes: ['S', 'M', 'L', 'XL']
+      }
+    ];
+
+    // Reviews data
+    const reviewsData = {
+      1: [
+        {
+          name: "Siti Nurhaliza",
+          rating: 5,
+          date: "15 Desember 2024",
+          text: "Kemejanya bagus banget! Bahannya adem dan nyaman dipakai. Ukurannya pas dan jahitannya rapi. Puas banget belanja di sini!",
+          verified: true
+        },
+        {
+          name: "Ahmad Rizki",
+          rating: 5,
+          date: "12 Desember 2024",
+          text: "Kualitas premium dengan harga terjangkau. Kemeja ini cocok banget buat ke kantor. Recommended!",
+          verified: true
+        },
+        {
+          name: "Linda Wijaya",
+          rating: 4,
+          date: "10 Desember 2024",
+          text: "Bagus sih, cuma agak kekecilan. Next time mungkin ambil size L. Overall oke!",
+          verified: true
+        }
+      ],
+      2: [
+        {
+          name: "Dewi Lestari",
+          rating: 5,
+          date: "18 Desember 2024",
+          text: "Dress nya cantik banget! Warna pink nya soft dan elegant. Bahannya juga jatuh bagus di badan. Love it! ❤️",
+          verified: true
+        },
+        {
+          name: "Rina Permata",
+          rating: 5,
+          date: "16 Desember 2024",
+          text: "Sesuai ekspektasi! Bahkan lebih bagus dari foto. Kualitas oke banget dan harganya worth it.",
+          verified: true
+        }
+      ],
+      3: [
+        {
+          name: "Budi Santoso",
+          rating: 5,
+          date: "14 Desember 2024",
+          text: "Hoodie nya tebal dan hangat. Cocok banget buat cuaca dingin. Zippernya juga lancar. Mantap!",
+          verified: true
+        },
+        {
+          name: "Fajar Nugroho",
+          rating: 4,
+          date: "11 Desember 2024",
+          text: "Bagus dan nyaman. Cuma wish ada warna lain juga. Tapi overall puas!",
+          verified: true
+        }
+      ],
+      4: [
+        {
+          name: "Maya Sari",
+          rating: 5,
+          date: "17 Desember 2024",
+          text: "Blouse favorite! Motif salurnya cute banget dan bahannya adem. Cocok buat ke kampus atau kerja.",
+          verified: true
+        }
+      ],
+      5: [
+        {
+          name: "Rudi Hartono",
+          rating: 4,
+          date: "13 Desember 2024",
+          text: "Jersey nya oke buat olahraga. Bahannya menyerap keringat dengan baik. Recommended untuk yang suka fitness!",
+          verified: true
+        }
+      ],
+      6: [
+        {
+          name: "Anita Putri",
+          rating: 5,
+          date: "19 Desember 2024",
+          text: "Cardigan nya super cozy! Rajutannya bagus dan tebal. Perfect untuk ruangan AC yang dingin.",
+          verified: true
+        }
+      ]
+    };
+
+    let cart = [];
+    let currentProduct = null;
+    let currentFilter = 'all';
+    let selectedSize = null;
+    let quantity = 1;
+    let previousPage = 'home'; // Track halaman sebelumnya
+
+    // Initialize
+    window.onload = function() {
+      displayBestSellers();
+      displayNewArrivals();
+      displayAllProducts();
+      updateCartBadge();
+    };
+
+    // Page Navigation
+    function showPage(pageName) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      document.getElementById(pageName).classList.add('active');
+      window.scrollTo(0, 0);
+      
+      // Update previous page jika bukan product detail
+      if (pageName !== 'productDetail') {
+        previousPage = pageName;
+      }
+    }
+
+    // FUNGSI TOMBOL KEMBALI - Kembali ke halaman produk dengan posisi scroll yang disimpan
+    function goBackToProducts() {
+      showPage(previousPage);
+    }
+
+    // Display Products
+    function displayBestSellers() {
+      const container = document.getElementById('bestSellers');
+      const bestSellers = allProductsData.filter(p => p.isBestSeller).slice(0, 4);
+      container.innerHTML = bestSellers.map(product => createProductCard(product)).join('');
+    }
+
+    function displayNewArrivals() {
+      const container = document.getElementById('newArrivals');
+      const newArrivals = allProductsData.filter(p => p.isNew).slice(0, 4);
+      container.innerHTML = newArrivals.map(product => createProductCard(product)).join('');
+    }
+
+    function displayAllProducts() {
+      const container = document.getElementById('allProducts');
+      let filtered = currentFilter === 'all' ? allProductsData : 
+                     currentFilter === 'discount' ? allProductsData.filter(p => p.discount > 0) :
+                     allProductsData.filter(p => p.category === currentFilter);
+      
+      const searchText = document.getElementById('productSearch').value.toLowerCase();
+      if (searchText) {
+        filtered = filtered.filter(p => p.name.toLowerCase().includes(searchText));
+      }
+      
+      container.innerHTML = filtered.map(product => createProductCard(product)).join('');
+    }
+
+    function createProductCard(product) {
+      const discountedPrice = product.discount > 0 ? product.price * (1 - product.discount / 100) : product.price;
+      const badge = product.discount > 0 ? `<div class="discount-badge">-${product.discount}%</div>` : 
+                    product.isNew ? `<div class="new-badge">NEW</div>` : '';
+      
+      return `
+        <div class="product-card" onclick='showProductDetailPage(${product.id})'>
+          ${badge}
+          <img src="${product.img}" alt="${product.name}">
+          <div class="product-info">
+            <div class="product-name">${product.name}</div>
+            <div>
+              <span class="product-price">Rp ${discountedPrice.toLocaleString()}</span>
+              ${product.discount > 0 ? `<span class="product-price old-price">Rp ${product.price.toLocaleString()}</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Product Detail Page
+    function showProductDetailPage(productId) {
+      const product = allProductsData.find(p => p.id === productId);
+      if (!product) return;
+      
+      currentProduct = product;
+      selectedSize = null;
+      quantity = 1;
+      
+      // Update breadcrumb
+      document.getElementById('breadcrumbProduct').textContent = product.name;
+      
+      // Update images
+      document.getElementById('mainImage').src = product.img;
+      const thumbnailsHtml = product.images.map((img, index) => 
+        `<img src="${img}" class="thumbnail ${index === 0 ? 'active' : ''}" onclick="changeMainImage('${img}', event)">`
+      ).join('');
+      document.getElementById('thumbnailImages').innerHTML = thumbnailsHtml;
+      
+      // Update product info
+      document.getElementById('productTitle').textContent = product.name;
+      
+      // Rating
+      const stars = '★'.repeat(Math.floor(product.rating)) + '☆'.repeat(5 - Math.floor(product.rating));
+      document.getElementById('productStars').textContent = stars;
+      document.getElementById('ratingText').textContent = `${product.rating} (${product.reviewCount} ulasan)`;
+      
+      // Price
+      const discountedPrice = product.discount > 0 ? product.price * (1 - product.discount / 100) : product.price;
+      document.getElementById('currentPrice').textContent = `Rp ${discountedPrice.toLocaleString()}`;
+      
+      if (product.discount > 0) {
+        document.getElementById('originalPrice').textContent = `Rp ${product.price.toLocaleString()}`;
+        document.getElementById('discountPercent').textContent = `-${product.discount}%`;
+        document.getElementById('originalPrice').style.display = 'inline';
+        document.getElementById('discountPercent').style.display = 'inline';
+      } else {
+        document.getElementById('originalPrice').style.display = 'none';
+        document.getElementById('discountPercent').style.display = 'none';
+      }
+      
+      // Sizes
+      const sizesHtml = product.sizes.map(size => 
+        `<button class="size-btn" onclick="selectSize('${size}', event)">${size}</button>`
+      ).join('');
+      document.getElementById('sizeOptions').innerHTML = sizesHtml;
+      
+      // Quantity
+      document.getElementById('quantityValue').textContent = '1';
+      
+      // Description
+      document.getElementById('productDescription').innerHTML = product.description;
+      
+      // Reviews
+      displayReviews(productId);
+      document.getElementById('reviewCount').textContent = product.reviewCount;
+      
+      // Show product detail page
+      showPage('productDetail');
+    }
+
+    function changeMainImage(imgSrc, event) {
+      document.getElementById('mainImage').src = imgSrc;
+      document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function selectSize(size, event) {
+      selectedSize = size;
+      document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('selected'));
+      event.target.classList.add('selected');
+    }
+
+    function increaseQuantity() {
+      quantity++;
+      document.getElementById('quantityValue').textContent = quantity;
+    }
+
+    function decreaseQuantity() {
+      if (quantity > 1) {
+        quantity--;
+        document.getElementById('quantityValue').textContent = quantity;
+      }
+    }
+
+    function addToCartDetail() {
+      if (!selectedSize) {
+        alert('Silakan pilih ukuran terlebih dahulu!');
+        return;
+      }
+      
+      for (let i = 0; i < quantity; i++) {
+        cart.push({
+          ...currentProduct,
+          selectedSize: selectedSize
+        });
+      }
+      
+      updateCartBadge();
+      alert(`${quantity} ${currentProduct.name} (Size: ${selectedSize}) berhasil ditambahkan ke keranjang!`);
+    }
+
+    function buyNow() {
+      if (!selectedSize) {
+        alert('Silakan pilih ukuran terlebih dahulu!');
+        return;
+      }
+      
+      const discountedPrice = currentProduct.discount > 0 ? 
+        currentProduct.price * (1 - currentProduct.discount / 100) : 
+        currentProduct.price;
+      
+      const total = discountedPrice * quantity;
+      
+      let message = `Halo kak, saya mau order:\n\n`;
+      message += `${currentProduct.name}\n`;
+      message += `Size: ${selectedSize}\n`;
+      message += `Jumlah: ${quantity}\n`;
+      message += `Harga: Rp ${discountedPrice.toLocaleString()} x ${quantity}\n`;
+      message += `Total: Rp ${total.toLocaleString()}\n\n`;
+      message += `Terima kasih!`;
+      
+      const whatsappNumber = "6287892268452";
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
+    }
+
+    // Tabs
+    function switchTab(tabName) {
+      // Update buttons
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      
+      // Update content
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      document.getElementById(tabName + 'Tab').classList.add('active');
+    }
+
+    // Reviews
+    function displayReviews(productId) {
+      const reviews = reviewsData[productId] || [];
+      const reviewsList = document.getElementById('reviewsList');
+      
+      if (reviews.length === 0) {
+        reviewsList.innerHTML = '<p style="text-align: center; color: #999;">Belum ada ulasan untuk produk ini.</p>';
+        return;
+      }
+      
+      reviewsList.innerHTML = reviews.map(review => `
+        <div class="review-item">
+          <div class="review-header">
+            <div class="reviewer-info">
+              <div class="reviewer-avatar">${review.name.charAt(0)}</div>
+              <div>
+                <div class="reviewer-name">
+                  ${review.name}
+                  ${review.verified ? '<span class="verified-purchase">✓ Verified Purchase</span>' : ''}
+                </div>
+                <div class="review-date">${review.date}</div>
+              </div>
+            </div>
+            <div class="review-rating">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
+          </div>
+          <div class="review-text">${review.text}</div>
+        </div>
+      `).join('');
+    }
+
+    // Size Guide Modal
+    function openSizeGuide() {
+      document.getElementById('sizeGuideModal').classList.add('active');
+    }
+
+    function closeSizeGuideModal(e) {
+      if (e.target.id === 'sizeGuideModal' || e.target.classList.contains('close-btn')) {
+        document.getElementById('sizeGuideModal').classList.remove('active');
+      }
+    }
+
+    // Filter Functions
+    function filterByCategory(category) {
+      currentFilter = category;
+      displayAllProducts();
+      
+      // Update active button
+      const buttons = document.querySelectorAll('.category-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function filterProductsPage() {
+      displayAllProducts();
+    }
+
+    // Cart Functions
+    function openCart() {
+      displayCart();
+      document.getElementById('cartModal').classList.add('active');
+    }
+
+    function closeCartModal(e) {
+      if (e.target.id === 'cartModal' || e.target.classList.contains('close-btn')) {
+        document.getElementById('cartModal').classList.remove('active');
+      }
+    }
+
+    function displayCart() {
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<li style="text-align: center; color: #999;">Keranjang kosong</li>';
+        cartTotal.textContent = '0';
+        return;
+      }
+      
+      let total = 0;
+      cartItems.innerHTML = cart.map((product, index) => {
+        const price = product.discount > 0 ? product.price * (1 - product.discount / 100) : product.price;
+        total += price;
+        return `<li>
+          <div>
+            ${product.name} (${product.selectedSize || 'No size'})
+          </div>
+          <span>Rp ${price.toLocaleString()}</span>
+        </li>`;
+      }).join('');
+      
+      cartTotal.textContent = total.toLocaleString();
+    }
+
+    function updateCartBadge() {
+      document.getElementById('cartBadge').textContent = cart.length;
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('Keranjang kosong!');
+        return;
+      }
+      
+      let message = "Halo kak, saya mau order:\n\n";
+      let total = 0;
+      
+      cart.forEach((product, i) => {
+        const price = product.discount > 0 ? product.price * (1 - product.discount / 100) : product.price;
+        total += price;
+        message += `${i + 1}. ${product.name}`;
+        if (product.selectedSize) {
+          message += ` (Size: ${product.selectedSize})`;
+        }
+        message += ` - Rp ${price.toLocaleString()}\n`;
+      });
+      
+      message += `\nTotal: Rp ${total.toLocaleString()}\n\nTerima kasih!`;
+      
+      const whatsappNumber = "6287892268452";
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, '_blank');
+      
+      cart = [];
+      updateCartBadge();
+      closeCartModal({ target: { id: 'cartModal' } });
+    }
+
+    // Other Modals
+    function openSearch() {
+      document.getElementById('searchModal').classList.add('active');
+    }
+
+    function closeSearchModal(e) {
+      if (e.target.id === 'searchModal' || e.target.classList.contains('close-btn')) {
+        document.getElementById('searchModal').classList.remove('active');
+      }
+    }
+
+    function openLogin() {
+      document.getElementById('loginModal').classList.add('active');
+    }
+
+    function closeLoginModal(e) {
+      if (e.target.id === 'loginModal' || e.target.classList.contains('close-btn')) {
+        document.getElementById('loginModal').classList.remove('active');
+      }
+    }
+
+    function openFavorites() {
+      document.getElementById('favoritesModal').classList.add('active');
+    }
+
+    function closeFavoritesModal(e) {
+      if (e.target.id === 'favoritesModal' || e.target.classList.contains('close-btn')) {
+        document.getElementById('favoritesModal').classList.remove('active');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      alert('Fitur login akan segera hadir!');
+      closeLoginModal({ target: { id: 'loginModal' } });
+    }
+
+    function openWhatsApp() {
+      const message = encodeURIComponent("Halo kak, saya ingin bertanya tentang produk DaisyDream");
+      window.open(`https://wa.me/6287892268452?text=${message}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
